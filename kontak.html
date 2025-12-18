@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Rizki Ramdhani</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">Kontak</div>
+            <button class="mode-toggle" id="modeToggle">🌙</button>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">About Me</a></li>
+            <li><a href="karya.html">Karya</a></li>
+            <li><a href="ketrampilan.html">Keterampilan</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container kontak">
+        <h1>Hubungi Saya</h1>
+        <p class="intro">
+            Jika Anda tertarik untuk berkolaborasi atau ingin menghubungi saya, silakan gunakan informasi berikut.
+        </p>
+
+        <!-- INFORMASI KONTAK -->
+        <section class="info-kontak">
+
+            <div class="kontak-card">
+                <h2><i class="fa-solid fa-envelope"></i> Email</h2>
+                <p><a href="mailto:rizki@24670049.com">rizki@24670049.com</a></p>
+            </div>
+
+            <div class="kontak-card">
+                <h2><i class="fa-solid fa-location-dot"></i> Alamat</h2>
+                <p>Alun-Alun Pemalang, Jawa Tengah, Indonesia</p>
+            </div>
+
+            <div class="kontak-card">
+                <h2><i class="fa-solid fa-share-nodes"></i> Sosial Media</h2>
+                <p class="social-icons">
+                    <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a><br>
+                    <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a><br>
+                    <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- MAP -->
+        <section class="map">
+            <h2>Lokasi Saya</h2>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.3585684082897!2d109.37928817371353!3d-6.888985667410198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6ff9952a86a41d%3A0x7d0b7e8a531a62ee!2sAlun-Alun%20Pemalang!5e0!3m2!1sid!2sid!4v1730383940010!5m2!1sid!2sid"
+                width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </section>
+
+        <!-- FORM -->
+        <section class="form-komentar">
+            <h2>Kirim Pesan</h2>
+
+            <form action="#" method="post">
+
+                <div class="form-group">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" name="nama" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-kirim">Kirim</button>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

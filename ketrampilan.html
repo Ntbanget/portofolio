@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keterampilan - Rizki Ramdhani</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">ketrampilan</div>
+            <button class="mode-toggle" id="modeToggle">🌙</button>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">About Me</a></li>
+            <li><a href="karya.html">Karya</a></li>
+            <li><a href="ketrampilan.html" class="active">Keterampilan</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container keterampilan">
+
+        <h1 class="scroll-anim">Keterampilan & Kemampuan</h1>
+        <p class="intro scroll-anim">
+            Berikut adalah daftar keterampilan, pengalaman, serta testimoni dari rekan kerja dan teman-teman saya.
+        </p>
+
+
+        <!-- 🌟 KETERAMPILAN TEKNIS (DIPERINDAH) -->
+        <section class="skills scroll-anim">
+            <h2>Keterampilan Teknis</h2>
+
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <h3>HTML & CSS</h3>
+                    <p>Pengembangan website responsif dengan struktur bersih dan desain modern.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Laravel</h3>
+                    <p>Framework PHP untuk membangun aplikasi web yang lebih terstruktur dan efisien.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Python</h3>
+                    <p>Membuat aplikasi sederhana seperti sistem pemesanan, kalkulator, dan mini game.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>MySQL</h3>
+                    <p>Pengelolaan database, query, dan perancangan struktur penyimpanan data.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Figma</h3>
+                    <p>Desain UI/UX modern untuk aplikasi web maupun mobile, dengan prototyping interaktif.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 🌟 PENGALAMAN (TIMELINE PREMIUM) -->
+        <section class="timeline scroll-anim">
+            <h2>Pengalaman & Pendidikan</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-date">2025 – Sekarang (SMT 3)</div>
+                <div class="timeline-content">
+                    <h3>Project Portofolio</h3>
+                    <p>Membangun website portofolio modern dengan tampilan premium dan interaktif.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-date">2024 – 2025 (SMT 2)</div>
+                <div class="timeline-content">
+                    <h3>Project Jaringan Asrama</h3>
+                    <p>Mengonfigurasi jaringan menggunakan Cisco Packet Tracer dalam kerja tim.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-date">2024 (SMT 1)</div>
+                <div class="timeline-content">
+                    <h3>Aplikasi Pemesanan Tiket</h3>
+                    <p>Membangun aplikasi pemesanan tiket bioskop menggunakan Python.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 🌟 TESTIMONI (DIPERINDAH) -->
+        <section class="testimoni scroll-anim">
+            <h2>Testimoni</h2>
+
+            <div class="testimoni-grid">
+
+                <div class="testimoni-card">
+                    <p class="isi">“Rizki adalah rekan yang sangat bersemangat dan kreatif. Ia mampu menyelesaikan
+                        proyek dengan efisien dan penuh ide baru.”</p>
+                    <p class="nama">— Salvador, Rekan Proyek</p>
+                </div>
+
+                <div class="testimoni-card">
+                    <p class="isi">“Keterampilan Rizki di bidang desain UI membuat tampilan website kami jauh lebih
+                        profesional dan nyaman dilihat.”</p>
+                    <p class="nama">— Salsabila Nur, Rekan Figma</p>
+                </div>
+
+                <div class="testimoni-card">
+                    <p class="isi">“Selalu bisa diandalkan dalam tim! Rizki punya kemampuan komunikasi dan teknis yang
+                        sangat baik.”</p>
+                    <p class="nama">— Bima Ardiansyah, Teman Kuliah</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPT MODE + ANIMASI -->
+    <script>
+        const toggle = document.getElementById("modeToggle");
+        const body = document.body;
+
+        // restore mode
+        if (localStorage.getItem("mode") === "light") {
+            body.classList.add("light-mode");
+            toggle.textContent = "☀️";
+        }
+
+        toggle.addEventListener("click", () => {
+            body.classList.toggle("light-mode");
+            const mode = body.classList.contains("light-mode") ? "light" : "dark";
+            toggle.textContent = mode === "light" ? "☀️" : "🌙";
+            localStorage.setItem("mode", mode);
+        });
+
+        // SCROLL ANIM
+        const elements = document.querySelectorAll(".scroll-anim");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        elements.forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+
+</html>

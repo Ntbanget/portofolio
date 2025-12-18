@@ -1,0 +1,491 @@
+/* ---------------------- */
+/* BASE STYLE — Modern UI */
+/* ---------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #121125;
+  color: #ffffff;
+  animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------- */
+/* NAVBAR — KONSISTEN */
+/* ---------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  background: rgba(18, 18, 37, 0.45);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-menu a:hover {
+  color: #bfb7ff;
+}
+
+/* ---------------------- */
+/* MODE TOGGLE */
+/* ---------------------- */
+.mode-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+  color: white;
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+
+.mode-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------------------- */
+/* LIGHT MODE */
+/* ---------------------- */
+.light-mode {
+  background-color: #f8f8ff;
+  color: #1b1b1b;
+}
+
+.light-mode .navbar {
+  background: rgba(255, 255, 255, 0.65);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.light-mode a,
+.light-mode p,
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode li,
+.light-mode td,
+.light-mode th {
+  color: #1b1b1b;
+}
+
+/* highlight */
+.light-mode .karya-table th {
+  color: #5e4fff;
+}
+
+/* toggle */
+.light-mode .mode-toggle {
+  background: rgba(0, 0, 0, 0.1);
+  color: #1b1b1b;
+}
+
+.light-mode .mode-toggle:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ---------------------- */
+/* SECTIONS */
+/* ---------------------- */
+.container {
+  padding: 60px 120px;
+  animation: slideUp 0.8s ease;
+}
+
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease-out;
+}
+
+.scroll-anim.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------- */
+/* PROFILE */
+/* ---------------------- */
+.profile h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: 58px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.profile-section {
+  display: flex;
+  gap: 60px;
+}
+
+.profile-img {
+  width: 350px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: 0.3s;
+}
+
+.profile-img:hover {
+  transform: scale(1.02);
+}
+
+/* ---------------------- */
+/* KETERAMPILAN TEKNIS — PREMIUM */
+/* ---------------------- */
+.skill-grid {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-top: 25px;
+}
+
+.skill-card {
+  padding: 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: 0.3s ease;
+}
+
+.skill-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+/* ---------------------- */
+/* TIMELINE — PREMIUM */
+/* ---------------------- */
+.timeline-item {
+  position: relative;
+  padding-left: 28px;
+  border-left: 3px solid #bfb7ff;
+  margin-bottom: 35px;
+}
+
+.timeline-bullet {
+  width: 14px;
+  height: 14px;
+  background: #bfb7ff;
+  border-radius: 50%;
+  position: absolute;
+  left: -8px;
+  top: 5px;
+  box-shadow: 0 0 12px #bfb7ff;
+}
+
+/* ---------------------- */
+/* TESTIMONI — PREMIUM */
+/* ---------------------- */
+.testimoni-grid {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 25px;
+}
+
+.testimoni-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 22px;
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: 0.3s;
+}
+
+.testimoni-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-5px);
+}
+
+/* ---------------------- */
+/* KARYA TABLE */
+/* ---------------------- */
+.karya-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1b1a36;
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.karya-table th {
+  background-color: #252446;
+  color: #bfb7ff;
+  padding: 16px;
+}
+
+.karya-table td {
+  padding: 16px;
+  border-bottom: 1px solid #2e2c4d;
+}
+
+.karya-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.karya-table img {
+  width: 120px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.karya-table img:hover {
+  transform: scale(1.07);
+  filter: brightness(1.15);
+}
+
+/* ---------------------- */
+/* LIST KARYA */
+/* ---------------------- */
+.list-karya {
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: 0.3s;
+}
+
+.list-karya:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------------------- */
+/* RESPONSIVE */
+/* ---------------------- */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 30px;
+  }
+
+  .nav-menu {
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .container {
+    padding: 40px 30px;
+  }
+
+  .profile-section {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+/* ========================== */
+/* KONTAK PAGE — PREMIUM      */
+/* ========================== */
+
+/* Layout grid untuk kontak */
+.kontak .info-kontak {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+  margin-top: 30px;
+}
+
+/* Card premium */
+.kontak .kontak-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  transition: 0.3s;
+}
+
+.kontak .kontak-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.kontak .kontak-item h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #bfb7ff;
+}
+
+.kontak .kontak-item a {
+  color: #bfb7ff;
+  font-weight: 600;
+}
+
+.kontak .kontak-item a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------- */
+/* SOCIAL ICONS */
+/* ------------------------- */
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #dcdcff;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #bfb7ff;
+  transform: translateX(4px);
+}
+
+/* ------------------------- */
+/* MAP SECTION */
+/* ------------------------- */
+.map {
+  margin-top: 50px;
+}
+
+.map h2 {
+  margin-bottom: 15px;
+  color: #bfb7ff;
+  font-size: 24px;
+}
+
+/* ------------------------- */
+/* FORM KOMENTAR — PREMIUM */
+/* ------------------------- */
+.form-komentar {
+  margin-top: 50px;
+}
+
+.form-komentar h2 {
+  margin-bottom: 15px;
+  color: #bfb7ff;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #dcdcff;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid #bfb7ff;
+}
+
+/* Tombol submit */
+.btn-kirim {
+  padding: 12px 26px;
+  background: #5e4fff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-kirim:hover {
+  background: #7b6aff;
+  transform: translateY(-2px);
+}
+
+/* ------------------------- */
+/* LIGHT MODE untuk kontak */
+/* ------------------------- */
+.light-mode .kontak-item {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-mode .kontak-item:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.light-mode .kontak-item a {
+  color: #5e4fff;
+}
+
+.light-mode .social-icons a {
+  color: #1b1b1b;
+}
+
+.light-mode .social-icons a:hover {
+  color: #5e4fff;
+}
+
+.light-mode .form-group input,
+.light-mode .form-group textarea {
+  background: rgba(0, 0, 0, 0.05);
+  color: black;
+}
+
+.light-mode .btn-kirim {
+  background: #5e4fff;
+  color: white;
+}

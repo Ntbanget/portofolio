@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karya - Rizki Ramdhani</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">Karya</div>
+
+            <!-- TOMBOL MODE DI SEBELAH LOGO -->
+            <button class="mode-toggle" id="modeToggle">🌙</button>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">About Me</a></li>
+            <li><a href="karya.html" class="active">Karya</a></li>
+            <li><a href="ketrampilan.html">Keterampilan</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </nav>
+
+
+
+    <main class="container karya">
+
+        <h1 class="scroll-anim">Karya Saya</h1>
+
+        <p class="intro scroll-anim">
+            Berikut beberapa karya yang telah saya buat selama masa sekolah dan kuliah.
+            Mulai dari proyek desain, website, hingga karya lainnya yang saya dapatkan selama berkuliah.
+        </p>
+
+        <table class="karya-table scroll-anim">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Proyek</th>
+                    <th>Deskripsi</th>
+                    <th>Gambar</th>
+                    <th>Link YouTube</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Website Portofolio Pribadi</td>
+                    <td>Sebuah website portofolio yang saya buat menggunakan HTML dan CSS...</td>
+                    <td><img src="gambar/web-portofolio.png" alt="Karya 1"></td>
+                    <td><a href="https://youtu.be/X-EK60rmcQs?si=nu-uzBWjWmu-lp6X" target="_blank">Tonton</a></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Website Startup Business</td>
+                    <td>Website Bantoo dibuat dalam tim untuk sebuah startup bisnis...</td>
+                    <td><img src="gambar/Bantoo.png" alt="Karya 2"></td>
+                    <td><a href="https://youtu.be/X-EK60rmcQs?si=nu-uzBWjWmu-lp6X" target="_blank">Tonton</a></td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Proyek Web Lainnya</td>
+                    <td>Berbagai proyek web yang saya buat untuk latihan atau proyek kecil...</td>
+                    <td><img src="gambar/karya3.png" alt="Karya 3"></td>
+                    <td><a href="https://youtu.be/X-EK60rmcQs?si=nu-uzBWjWmu-lp6X" target="_blank">Tonton</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section class="list-karya scroll-anim">
+            <h2>Karya Lainnya</h2>
+            <ul>
+                <li>Poster digital anti bullying</li>
+                <li>Mini game berbasis Python</li>
+                <li>Aplikasi kasir sederhana untuk toko kelontong</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT MODE + ANIMASI SCROLL -->
+    <script>
+        // MODE TERANG / GELAP
+        const toggle = document.getElementById("modeToggle");
+        const body = document.body;
+
+        if (localStorage.getItem("mode") === "light") {
+            body.classList.add("light-mode");
+            toggle.textContent = "☀️";
+        }
+
+        toggle.addEventListener("click", () => {
+            body.classList.toggle("light-mode");
+
+            if (body.classList.contains("light-mode")) {
+                toggle.textContent = "☀️";
+                localStorage.setItem("mode", "light");
+            } else {
+                toggle.textContent = "🌙";
+                localStorage.setItem("mode", "dark");
+            }
+        });
+
+
+        // ANIMASI SCROLL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("show");
+            });
+        });
+
+        document.querySelectorAll(".scroll-anim").forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>
